@@ -1,6 +1,6 @@
-
 streamlit
 pandas
 time
 fpdf
 fpdf2
+openpyxl
