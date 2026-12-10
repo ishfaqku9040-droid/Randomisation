@@ -2,6 +2,5 @@ streamlit
 fpdf2
 openpyxl
 pandas
-time
 io
-fpdf
+
