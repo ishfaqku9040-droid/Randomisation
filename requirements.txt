@@ -1,0 +1,8 @@
+io
+streamlit
+pandas 
+base64
+time
+fpdf2 
+FPDF
+fpdf
