@@ -159,7 +159,7 @@ if not st.session_state.app_loaded:
     st.title("🎲 RANDOMISATION SOFTWARE DESIGNED AND DEVELOPED BY NIC GANDERBAL")
     st.write("LOADING...")
 
-    if st.button("🚀 Launch App", use_container_width=True):
+    if st.button("🚀 Launch App", width="stretch"):
         with st.spinner("Initializing workspace..."):
             progress_bar = st.progress(0)
             for percent in range(100):
@@ -218,7 +218,7 @@ else:
             st.info(f"**Generated Output Names:** `{'` | `'.join(name_variants)}`")
 
             with st.expander("Preview Original Excel Data", expanded=False):
-                st.dataframe(df, use_container_width=True)
+                st.dataframe(df, width="stretch")
 
             st.divider()
 
@@ -244,7 +244,7 @@ else:
                 if st.button(
                     "🔀 Randomiser",
                     type="primary",
-                    use_container_width=True,
+                    width="stretch",
                     disabled=st.session_state.is_frozen,
                 ):
                     with st.spinner("Shuffling records..."):
@@ -272,7 +272,7 @@ else:
                 freeze_label = "🔒 Frozen" if st.session_state.is_frozen else "❄️ Freeze"
                 if st.button(
                     freeze_label,
-                    use_container_width=True,
+                    width="stretch",
                     disabled=st.session_state.is_frozen or st.session_state.randomized_df is None,
                 ):
                     st.session_state.is_frozen = True
@@ -290,7 +290,7 @@ else:
 
                 with res_col1:
                     st.subheader(f"✅ Randomised Records ({len(st.session_state.randomized_df)})")
-                    st.dataframe(st.session_state.randomized_df, use_container_width=True)
+                    st.dataframe(st.session_state.randomized_df, width="stretch")
 
                     rand_excel = dataframe_to_excel(
                         st.session_state.randomized_df,
@@ -309,7 +309,7 @@ else:
                             file_name=f"{base_name}_Randomised_Cycle{st.session_state.cycle_count}.xlsx",
                             mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                             type="primary",
-                            use_container_width=True,
+                            width="stretch",
                         )
                     with dl_r2:
                         st.download_button(
@@ -317,13 +317,13 @@ else:
                             data=rand_pdf,
                             file_name=name_variants[0],
                             mime="application/pdf",
-                            use_container_width=True,
+                            width="stretch",
                         )
 
                 with res_col2:
                     st.subheader(f"📋 Unrandomised Records ({len(st.session_state.unrandomized_df)})")
                     if len(st.session_state.unrandomized_df) > 0:
-                        st.dataframe(st.session_state.unrandomized_df, use_container_width=True)
+                        st.dataframe(st.session_state.unrandomized_df, width="stretch")
 
                         unrand_excel = dataframe_to_excel(
                             st.session_state.unrandomized_df,
@@ -341,7 +341,7 @@ else:
                                 data=unrand_excel,
                                 file_name=f"{base_name}_Unrandomised_Cycle{st.session_state.cycle_count}.xlsx",
                                 mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-                                use_container_width=True,
+                                width="stretch",
                             )
                         with dl_u2:
                             st.download_button(
@@ -349,7 +349,7 @@ else:
                                 data=unrand_pdf,
                                 file_name=f"{base_name}_Unrandomised_Cycle{st.session_state.cycle_count}.pdf",
                                 mime="application/pdf",
-                                use_container_width=True,
+                                width="stretch",
                             )
                     else:
                         st.info("All records were included in the randomised selection (0 remaining).")
@@ -422,7 +422,7 @@ else:
                             st.metric("Total Centres Loaded", len(centres_records))
 
                             with st.expander("Preview Uploaded Centres", expanded=False):
-                                st.dataframe(centres_df, use_container_width=True)
+                                st.dataframe(centres_df, width="stretch")
 
                             # =====================================================================
                             # TASK 2: UNIFORM OR MANUAL MANPOWER ALLOCATION
@@ -503,7 +503,7 @@ else:
                                 if st.button(
                                     "📌 Allocate Manpower to Centres (With Zone Rules)",
                                     type="primary",
-                                    use_container_width=True,
+                                    width="stretch",
                                 ):
                                     pool_df = (
                                         st.session_state.randomized_df.drop(
@@ -580,7 +580,7 @@ else:
                                 st.subheader(
                                     f"📑 Centre-Wise Allocated Manpower ({len(st.session_state.allocated_df)})"
                                 )
-                                st.dataframe(st.session_state.allocated_df, use_container_width=True)
+                                st.dataframe(st.session_state.allocated_df, width="stretch")
 
                                 alloc_excel = dataframe_to_excel(
                                     st.session_state.allocated_df,
@@ -599,7 +599,7 @@ else:
                                         file_name=f"{base_name}_Centre_Allocation_Cycle{st.session_state.cycle_count}.xlsx",
                                         mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                                         type="primary",
-                                        use_container_width=True,
+                                        width="stretch",
                                     )
                                 with dl_a2:
                                     st.download_button(
@@ -607,7 +607,7 @@ else:
                                         data=alloc_pdf,
                                         file_name=f"{base_name}_Centre_Allocation_Cycle{st.session_state.cycle_count}.pdf",
                                         mime="application/pdf",
-                                        use_container_width=True,
+                                        width="stretch",
                                     )
 
                                 if (
@@ -620,7 +620,7 @@ else:
                                     ):
                                         st.dataframe(
                                             st.session_state.unallocated_rand_df,
-                                            use_container_width=True,
+                                            width="stretch",
                                         )
 
                     except Exception as ce:
