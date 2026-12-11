@@ -1,4 +1,5 @@
 import io
+import traceback
 import streamlit as st
 import pandas as pd
 import base64
@@ -63,7 +64,7 @@ def clean_dataframe_for_arrow(df):
 # --- HELPER FUNCTIONS ---
 def set_background(image_file):
     """Encodes an uploaded image to base64 and applies it as the app background."""
-    encoded_string = base64.b64encode(image_file.read()).decode()
+    encoded_string = base64.b64encode(image_file.read()).decode("utf-8")
     st.markdown(
         f"""
         <style>
@@ -100,7 +101,8 @@ def dataframe_to_pdf(df, title):
     pdf = FPDF(orientation="L", unit="mm", format="A4")
     pdf.add_page()
     pdf.set_font("Helvetica", "B", 14)
-    pdf.cell(0, 10, title, ln=True, align="C")
+    safe_title = str(title).encode("latin-1", "replace").decode("latin-1")
+    pdf.cell(0, 10, safe_title, ln=True, align="C")
     pdf.ln(4)
 
     has_sno = "SNO" in df.columns
@@ -114,7 +116,7 @@ def dataframe_to_pdf(df, title):
     pdf.set_fill_color(230, 230, 230)
     for col in df.columns:
         width = sno_width if col == "SNO" else other_width
-        text = str(col)[:22]
+        text = str(col).encode("latin-1", "replace").decode("latin-1")[:22]
         pdf.cell(width, row_height, text, border=1, fill=True, align="C")
     pdf.ln(row_height)
 
@@ -129,7 +131,11 @@ def dataframe_to_pdf(df, title):
             pdf.cell(width, row_height, clean_text, border=1, align=align)
         pdf.ln(row_height)
 
-    return bytes(pdf.output())
+    # Handle both PyFPDF (returns str) and fpdf2 (returns bytearray/bytes)
+    raw_out = pdf.output()
+    if isinstance(raw_out, str):
+        return raw_out.encode("latin-1", "replace")
+    return bytes(raw_out)
 
 
 # --- SESSION STATE INITIALIZATION ---
@@ -625,9 +631,13 @@ else:
 
                     except Exception as ce:
                         st.error(f"Error reading Centres Excel file: {ce}")
+                        with st.expander("Technical Traceback"):
+                            st.code(traceback.format_exc())
 
         except Exception as e:
             st.error(f"Error processing Excel file: {e}")
+            with st.expander("Technical Traceback"):
+                st.code(traceback.format_exc())
 
     st.divider()
     if st.button("🔄 Reset & Return to Loading Screen"):
